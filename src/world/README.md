@@ -15,6 +15,4 @@ Set `REACT_APP_BOOKING_URL` (e.g. your Cal.com link) in Vercel. It is embedded i
 Without it, visitors get a "request a call" form that goes through the mailbox.
 
 ## Mailbox (notes, gifts, call requests)
-The front calls `POST /api/notes` on the existing backend. Configure on Railway:
-`RESEND_API_KEY`, `NOTES_TO_EMAIL`, optionally `NOTES_FROM_EMAIL` (see `server/.env.example`).
-Limit: 5 per IP / 10 min, honeypot against bots. If not configured, the UI offers a `mailto:` fallback.
+Notes are sent from the browser through Web3Forms (key in `src/services/api.js`, override with `REACT_APP_WEB3FORMS_KEY`), no backend needed. Fallback: if the key is set to `off`, the optional `POST /api/notes` endpoint of `server/` is used (needs `RESEND_API_KEY`, `NOTES_TO_EMAIL`, see `server/.env.example`).
