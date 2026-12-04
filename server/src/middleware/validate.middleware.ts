@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import type { AnyZodObject } from "zod";
+import type { ZodTypeAny } from "zod";
 import { ZodError } from "zod";
 import { HttpError } from "../utils/http.js";
 
@@ -13,7 +13,7 @@ function formatIssues(error: ZodError): string {
  * Validates the JSON body against a zod schema.
  * Rejects empty/oversized messages, invalid JSON, wrong types.
  */
-export function validate(schema: AnyZodObject) {
+export function validate(schema: ZodTypeAny) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const result = schema.safeParse(req.body);
 

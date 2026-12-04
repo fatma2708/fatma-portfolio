@@ -1,0 +1,48 @@
+/* Styles for the "enter my room" buttons that live in the main portfolio.
+ * Kept separate from world.scss so the heavy world chunk stays lazy. */
+
+.fatma-os .world-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  align-self: center;
+  padding: 7px 14px;
+  color: var(--rose);
+  font: 11px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(240, 139, 156, 0.55);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background: rgba(240, 139, 156, 0.16);
+    border-color: var(--rose);
+  }
+}
+
+@media (max-width: 800px) {
+  .fatma-os .nav-links .world-link {
+    justify-content: flex-start;
+    align-self: stretch;
+    padding: 18px 22px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+}
+
+.world-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  color: #5a3552;
+  font: 700 16px Manrope, system-ui, sans-serif;
+  background: #fbdcea;
+}

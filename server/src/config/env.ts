@@ -17,6 +17,9 @@ const envSchema = z.object({
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
   TRUST_PROXY: z.coerce.number().int().min(0).default(1),
+  RESEND_API_KEY: z.string().trim().default(""),
+  NOTES_TO_EMAIL: z.string().trim().default(""),
+  NOTES_FROM_EMAIL: z.string().trim().min(1).default("Fatmafolio <onboarding@resend.dev>"),
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .default("info")
@@ -56,6 +59,9 @@ export function loadConfig(overrides: EnvInput = {}): AppConfig {
     rateLimitMax: parsed.RATE_LIMIT_MAX,
     rateLimitWindowMs: parsed.RATE_LIMIT_WINDOW_MS,
     trustProxy: parsed.TRUST_PROXY,
+    resendApiKey: parsed.RESEND_API_KEY,
+    notesToEmail: parsed.NOTES_TO_EMAIL,
+    notesFromEmail: parsed.NOTES_FROM_EMAIL,
     logLevel: parsed.LOG_LEVEL,
     version: readVersion()
   };

@@ -81,3 +81,15 @@ export async function chat({message, conversationHistory, currentSection, curren
 }
 
 export {DEFAULT_TIMEOUT_MS};
+
+/**
+ * Sends a note, gift or call request from the cozy world's mailbox / calendar.
+ * Contract (POST {FAI_API_URL}/api/notes):
+ *   body    { kind: "note" | "gift" | "call", message?, gift?, name?, contact?,
+ *             anonymous?, preferredTime?, website? }   (website = honeypot, must stay empty)
+ *   success { delivered: true }
+ *   error   { error: { code, message } }   e.g. NOTES_NOT_CONFIGURED (503)
+ */
+export async function sendNote(payload) {
+  return request("/api/notes", payload);
+}

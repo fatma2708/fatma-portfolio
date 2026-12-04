@@ -3,6 +3,7 @@ import type { Logger } from "pino";
 import { loadConfig } from "./config/env.js";
 import { GroqService } from "./services/groq.service.js";
 import { KnowledgeService } from "./services/knowledge.service.js";
+import { NotesService } from "./services/notes.service.js";
 import { PromptBuilder } from "./services/prompt-builder.service.js";
 import { SafetyService } from "./services/safety.service.js";
 import { SuggestionService } from "./services/suggestion.service.js";
@@ -33,5 +34,7 @@ export async function buildDependencies(overrides: DependencyOverrides = {}): Pr
   const safety: SafetyService = overrides.safety ?? new SafetyService();
   const suggestions: SuggestionService = overrides.suggestions ?? new SuggestionService(knowledge);
 
-  return { config, logger, knowledge, promptBuilder, safety, suggestions, provider };
+  const notes: NotesService = overrides.notes ?? NotesService.fromConfig(config);
+
+  return { config, logger, knowledge, promptBuilder, safety, suggestions, provider, notes };
 }

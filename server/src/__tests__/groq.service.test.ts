@@ -17,6 +17,9 @@ function makeConfig(partial: Partial<AppConfig> = {}): AppConfig {
     rateLimitMax: 20,
     rateLimitWindowMs: 60_000,
     trustProxy: 1,
+    resendApiKey: "",
+    notesToEmail: "",
+    notesFromEmail: "x <x@x.io>",
     logLevel: "silent",
     version: "1.0.0",
     ...partial

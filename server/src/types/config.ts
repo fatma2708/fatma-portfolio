@@ -13,6 +13,9 @@ export interface AppConfig {
   rateLimitMax: number;
   rateLimitWindowMs: number;
   trustProxy: number;
+  resendApiKey: string;
+  notesToEmail: string;
+  notesFromEmail: string;
   logLevel: string;
   version: string;
 }
