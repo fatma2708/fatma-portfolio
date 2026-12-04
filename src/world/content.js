@@ -91,7 +91,7 @@ export function loadPhotos() {
     const ctx = require.context("../assets/world/photos", false, /\.(png|jpe?g|webp|gif)$/i);
     return ctx.keys().map((key) => ({
       src: ctx(key),
-      name: key.replace("./", "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
+      name: key.replace("./", "").replace(/^\d+[ _-]*/, "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
     }));
   } catch (_) {
     return [];
