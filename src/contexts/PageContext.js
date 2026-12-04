@@ -1,12 +1,13 @@
 import React, {createContext, useContext, useEffect, useState} from "react";
 
-const PageContext = createContext({section: "", project: "", setProject: () => {}});
+const PageContext = createContext({section: "", project: "", setProject: () => {}, worldOpen: false, setWorldOpen: () => {}});
 
 const SECTION_IDS = ["identity", "missions", "skills", "journey", "contact"];
 
 export function PageProvider({children}) {
   const [section, setSection] = useState("");
   const [project, setProject] = useState("");
+  const [worldOpen, setWorldOpen] = useState(false);
 
   useEffect(() => {
     const elements = SECTION_IDS.map(id => document.getElementById(id)).filter(Boolean);
@@ -26,7 +27,7 @@ export function PageProvider({children}) {
     return () => observer.disconnect();
   }, []);
 
-  return <PageContext.Provider value={{section, project, setProject}}>{children}</PageContext.Provider>;
+  return <PageContext.Provider value={{section, project, setProject, worldOpen, setWorldOpen}}>{children}</PageContext.Provider>;
 }
 
 export function usePage() {

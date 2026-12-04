@@ -7,6 +7,7 @@ import type { ChatProvider } from "./types/provider.js";
 import type { KnowledgeService } from "./services/knowledge.service.js";
 import type { PromptBuilder } from "./services/prompt-builder.service.js";
 import type { SafetyService } from "./services/safety.service.js";
+import type { NotesService } from "./services/notes.service.js";
 import type { SuggestionService } from "./services/suggestion.service.js";
 import { ChatController } from "./controllers/chat.controller.js";
 import { HealthController } from "./controllers/health.controller.js";
@@ -23,6 +24,7 @@ export interface AppDependencies {
   safety: SafetyService;
   suggestions: SuggestionService;
   provider: ChatProvider;
+  notes: NotesService;
 }
 
 /**
@@ -65,7 +67,7 @@ export function createApp(deps: AppDependencies): express.Express {
   );
   const healthController = new HealthController(config);
 
-  app.use("/api", apiRoutes(config, chatController, healthController));
+  app.use("/api", apiRoutes(config, chatController, healthController, deps.notes));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler(logger));

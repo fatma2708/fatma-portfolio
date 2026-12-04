@@ -70,3 +70,7 @@ Deployment is handled by Vercel (frontend) and Railway (backend); CI/CD runs on 
 - LinkedIn: [fatma-ben-mlouka](https://www.linkedin.com/in/fatma-ben-mlouka-229a0b213)
 - GitHub: [fatma2708](https://github.com/fatma2708)
 - A downloadable CV is available on the portfolio website.
+
+## Cozy room
+
+An interactive pixel-art room (3 rooms, cats, sounds, mailbox, booking). Setup and editing guide: [`src/world/README.md`](src/world/README.md).
