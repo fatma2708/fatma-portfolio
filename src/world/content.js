@@ -86,13 +86,31 @@ export const GIFTS = [
 ];
 
 /* Photos: just drop images in src/assets/world/photos and they appear on the wall. */
+// Captions for the photo wall, keyed by the number at the start of each file name
+// in src/assets/world/photos (e.g. "03 My team.jpg" -> "03"). No entry = file name.
+const PHOTO_CAPTIONS = {
+  "01": "My last day at ESPRIT. Thank you for everything 🥹",
+  "02": "Workshops and smiles at SOS Mahres with IEEE PES and WIE 💛",
+  "03": "My group project team. Better together 💕",
+  "04": "Speaking as a TSYP11 ambassador 🎤",
+  "05": "Our booth to promote TSYP11 ✨",
+  "06": "Me at TSYP12 💙",
+  "07": "So proud to be a TSYP11 ambassador 🌟",
+  "08": "First place at the IEEE CS challenge, TSYP13 🥇",
+  "09": "First place, entrepreneurial challenge, NAW 2023 🏆",
+  "10": "A little recognition at the end of my 2-month internship at FelCloud 🥹",
+  "11": "Hours of debugging later: our OpenStack integrated project 💻"
+};
+
 export function loadPhotos() {
   try {
     const ctx = require.context("../assets/world/photos", false, /\.(png|jpe?g|webp|gif)$/i);
-    return ctx.keys().map((key) => ({
-      src: ctx(key),
-      name: key.replace("./", "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
-    }));
+    return ctx.keys().map((key) => {
+      const file = key.replace("./", "");
+      const num = (file.match(/^(\d+)/) || [])[1];
+      const name = file.replace(/^\d+[ _-]*/, "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+      return {src: ctx(key), name, caption: (num && PHOTO_CAPTIONS[num]) || name};
+    });
   } catch (_) {
     return [];
   }

@@ -8,7 +8,7 @@ Everything texts-related lives in `content.js`: links, secrets, cat names and li
 Room layouts (furniture, doors, interaction spots) are plain data in `rooms.js`; sprites are drawn in `art.js`.
 
 ## Photos
-Drop images (`.jpg`, `.jpeg`, `.png`, `.webp`) in `src/assets/world/photos/`. They show up in the photo frames automatically.
+Drop images (`.jpg`, `.jpeg`, `.png`, `.webp`) in `src/assets/world/photos/`. Prefix the file name with a number ("12 My photo.jpg") to set the order; captions live in `PHOTO_CAPTIONS` in `content.js` (keyed by that number).
 
 ## Book a call
 Set `REACT_APP_BOOKING_URL` (e.g. your Cal.com link) in Vercel. It is embedded in the calendar.

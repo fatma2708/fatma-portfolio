@@ -127,13 +127,15 @@ function Photos() {
     <>
       {zoom && (
         <button className="cw-zoom" onClick={() => setZoom(null)} aria-label="Close photo">
-          <img src={zoom.src} alt={zoom.name} />
+          <img src={zoom.src} alt={zoom.caption} />
+          <span>{zoom.caption}</span>
         </button>
       )}
       <div className="cw-photos">
         {photos.map((p) => (
           <button key={p.name} className="cw-photo" onClick={() => setZoom(p)}>
-            <img src={p.src} alt={p.name} loading="lazy" />
+            <img src={p.src} alt={p.caption} loading="lazy" />
+            <span>{p.caption}</span>
           </button>
         ))}
       </div>
