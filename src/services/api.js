@@ -82,14 +82,67 @@ export async function chat({message, conversationHistory, currentSection, curren
 
 export {DEFAULT_TIMEOUT_MS};
 
+// Web3Forms access keys are public by design: they can only deliver mail to the
+// address registered with the key. Override with REACT_APP_WEB3FORMS_KEY if needed.
+const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || "b120d372-2570-4bf8-81dd-7de918c4fcee";
+const GIFT_LABEL = {flower: "a flower", coffee: "a coffee", cookie: "a cookie", fish: "a fish", star: "a star"};
+
+async function sendViaWeb3Forms(payload) {
+  const {kind, gift, message, anonymous, name, contact, preferredTime} = payload;
+  const label = {note: "Note", gift: "Gift", call: "Call request"}[kind] || "Note";
+  const who = anonymous ? "Anonymous" : name || "Someone (no name)";
+  const lines = [
+    `From: ${who}`,
+    ...(!anonymous && contact ? [`Contact: ${contact}`] : []),
+    ...(kind === "gift" && GIFT_LABEL[gift] ? [`Gift: ${GIFT_LABEL[gift]}`] : []),
+    ...(kind === "call" && preferredTime ? [`Preferred time: ${preferredTime}`] : []),
+    "",
+    message || "(no message)"
+  ];
+  const body = {
+    access_key: WEB3FORMS_KEY,
+    subject: `[Fatmafolio] ${label}`,
+    from_name: "Fatmafolio room",
+    message: lines.join("\n")
+  };
+  if (!anonymous && contact && /^\S+@\S+\.\S+$/.test(contact)) body.email = contact;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let response;
+  try {
+    response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+  } catch (error) {
+    throw new FaiApiError(error && error.name === "AbortError" ? "TIMEOUT" : "NETWORK", "Could not reach the mail service.");
+  } finally {
+    clearTimeout(timeout);
+  }
+  let data = null;
+  try {
+    data = await response.json();
+  } catch (_) {
+    /* ignore */
+  }
+  if (!response.ok || !data || !data.success) {
+    throw new FaiApiError(response.status === 429 ? "RATE_LIMIT" : "UPSTREAM", (data && data.message) || "The mail service refused the message.");
+  }
+  return {delivered: true};
+}
+
 /**
  * Sends a note, gift or call request from the cozy world's mailbox / calendar.
- * Contract (POST {FAI_API_URL}/api/notes):
- *   body    { kind: "note" | "gift" | "call", message?, gift?, name?, contact?,
- *             anonymous?, preferredTime?, website? }   (website = honeypot, must stay empty)
- *   success { delivered: true }
- *   error   { error: { code, message } }   e.g. NOTES_NOT_CONFIGURED (503)
+ * Delivered through Web3Forms straight from the browser (no backend needed).
+ * If the key is explicitly disabled (REACT_APP_WEB3FORMS_KEY="off"), falls back to
+ *   POST {FAI_API_URL}/api/notes  with the same payload.
+ * Errors: FaiApiError with code NETWORK | TIMEOUT | UPSTREAM | RATE_LIMIT | NOTES_NOT_CONFIGURED.
  */
 export async function sendNote(payload) {
+  if (payload.website) return {delivered: true}; // honeypot: pretend it worked
+  if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "off") return sendViaWeb3Forms(payload);
   return request("/api/notes", payload);
 }
